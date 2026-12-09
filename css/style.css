@@ -16,7 +16,9 @@ body {
 }
 
 #page {
-	width: 1080px;
+	max-width: 1080px;
+	width: calc(100% - 24px);
+	box-sizing: border-box;
 	margin: 20px auto;
 	background-color: #ffffff;
 	border: 2px solid #f1f1f1;
@@ -90,9 +92,11 @@ body {
 /* ---------- News ---------- */
 
 .news-container {
-	float: left;
+	float: none;
 	max-width: 950px;
-	margin: 18px;
+	width: calc(100% - 36px);
+	box-sizing: border-box;
+	margin: 18px auto;
 	padding: 20px;
 	background-color: #f0f8ff;
 	border-radius: 10px;
@@ -150,22 +154,31 @@ li.my_item img {
 	width: 320px;
 	height: auto;
 	background-color: #ffffff;
-	margin-left: 10px;
+	margin-left: 0;
 	margin-top: 5px;
 	box-shadow: 0px 2px 8px #aaa;
 }
 
 li.my_item img.img_research {
+	margin-left: 0;
 	margin-right: 20px;
 }
 
 /* white space above and below short, wide figures */
 li.my_item img.img-pad-sm {
-	padding: 12px 0;
+	padding: 18px 0;
+}
+
+li.my_item img.img-pad-resum {
+	padding: 25px 0 17px 0;
 }
 
 li.my_item img.img-pad {
-	padding: 24px 0;
+	padding: 26px 0;
+}
+
+li.my_item img.img-pad-lg {
+	padding: 32px 0;
 }
 
 /* research highlight tabs */
@@ -206,6 +219,8 @@ li.my_item img.img-pad {
 
 .research-text h4 {
 	margin-top: 5px;
+	font-size: 16.8px;
+	letter-spacing: -0.1px;
 }
 
 .links-row {
@@ -250,6 +265,12 @@ a.highlight:focus {
 
 .toggle-row {
 	margin: 0 0 8px 0;
+}
+
+.pub-summary {
+	margin: -2px 0 12px 0;
+	color: #555;
+	font-size: 0.94em;
 }
 
 /* ---------- Experience & awards ---------- */
@@ -319,11 +340,28 @@ li.my_item .exp-logo.exp-logo-low {
 	margin: 5px 20px;
 }
 
+/* ---------- Tablet / Half-Screen Desktop ---------- */
+
+@media (max-width: 980px) and (min-width: 769px) {
+	.header-name {
+		font-size: 40px;
+	}
+
+	.header-name-cn {
+		font-size: 23px;
+	}
+
+	.img_research {
+		width: 260px;
+	}
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
 	#page {
-		width: auto;
+		width: 100%;
+		max-width: 100%;
 		margin: 0;
 		border: none;
 	}
@@ -384,6 +422,8 @@ li.my_item .exp-logo.exp-logo-low {
 
 	.news-container {
 		float: none;
+		width: auto;
+		max-width: none;
 		margin: 10px 0;
 		padding: 14px 0 14px 14px;
 	}
@@ -413,8 +453,9 @@ li.my_item .exp-logo.exp-logo-low {
 	}
 
 	/* all news are swipeable on mobile, so no folding */
-	.news-container li.news-more {
-		display: block;
+	.news-container li.news-more,
+	.news-container li.news-more[hidden] {
+		display: block !important;
 	}
 
 	.news-container a.news-toggle {
@@ -434,6 +475,13 @@ li.my_item .exp-logo.exp-logo-low {
 		width: 100%;
 		height: auto;
 		margin: 0 0 10px 0;
+	}
+
+	li.my_item img.img-pad-sm,
+	li.my_item img.img-pad-resum,
+	li.my_item img.img-pad,
+	li.my_item img.img-pad-lg {
+		padding: 10px 0;
 	}
 
 	.links-row {
